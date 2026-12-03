@@ -1,0 +1,7 @@
+include docs/images/models.png
+include docs/images/responses.png
+include .gitignore
+include .githooks/pre-commit .githooks/commit-msg
+include .githooks/pre-push .githooks/pre-merge-commit
+include .githooks/pre-applypatch .githooks/applypatch-msg
+include scripts/setup_privacy.py scripts/check_privacy.py scripts/privacy_content.py

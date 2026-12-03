@@ -1,0 +1,46 @@
+server:
+  listen: "127.0.0.1:8377"
+  max_concurrency: 16
+  turn_timeout_seconds: 600
+
+api:
+  # 管理密钥，也可用于已有 API 客户端。各客户端的独立密钥可在本机后台新建。
+  api_key: ""
+
+quick:
+  # 默认在本机启动独立的 quickwork-agent。端口 0 表示自动选择。
+  outpost_port: 0
+  # agent_path: ""  # 自动查找失败时，填写本机 quickwork-agent 的完整路径。
+  # 使用你管理的现有 outpost 时，同时填写以下两项。
+  # outpost_url: "http://127.0.0.1:8781"
+  # outpost_token: "..."
+  # 也可指定含有注册 outpost_id 的会话 JSON。
+  # session_file: "./sess.json"
+  user_locale: "zh-CN"
+  user_timezone: "Asia/Shanghai"
+  agent_modes:
+    quick: "smart"
+    quick-fast: "fast"
+    quick-balanced: "balanced"
+    quick-smart: "smart"
+  # thinking_effort: "high"
+  # proxy: "direct"
+  # accounts:
+  #   - name: "primary"
+  #     outpost_url: "http://127.0.0.1:8781"
+  #     outpost_token: "..."
+  #   - name: "secondary"
+  #     session_file: "./secondary-session.json"
+
+tools:
+  # auto 让声明了工具的客户端自行执行。server 优先执行已启用的文件工具。
+  mode: auto
+  max_tool_rounds: 4
+  files:
+    enabled: false
+    # root: "./workspace"
+
+debug:
+  enabled: false
+  retention_days: 14
+  log_frames: false

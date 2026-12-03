@@ -1,0 +1,37 @@
+#api-docs { display:grid; gap:16px; }
+.docs-intro, .docs-notes { padding:22px 24px; }
+.docs-intro, .docs-code-controls, .docs-endpoint, .docs-filters { display:flex; align-items:center; gap:14px; }
+.docs-intro { justify-content:space-between; }
+.docs-intro h2, .docs-notes h2 { font-size:18px; margin:0; }
+.docs-intro p, .docs-summary, .docs-facts dd { color:var(--muted); line-height:1.65; }
+.docs-intro p { margin-top:6px; }
+.docs-intro .button { flex:none; }
+.docs-filters { flex-wrap:wrap; padding:16px 24px; border-bottom:1px solid var(--rule); }
+.docs-select { display:flex; gap:10px; align-items:center; font-weight:600; }
+.docs-select select { width:auto; max-width:100%; min-width:134px; }
+.docs-detail { padding:22px 24px; min-width:0; }
+.docs-endpoint { gap:10px; }
+.docs-endpoint code { overflow-wrap:anywhere; font-size:16px; }
+.docs-method { padding:4px 8px; border-radius:5px; color:#145d46; background:#e2f2e8; font:600 12px var(--mono); }
+.docs-summary { margin:10px 0 16px; }
+.docs-sample { background:#142e27; color:#eef8f4; border-radius:8px; overflow:hidden; }
+.docs-sample pre { margin:0; padding:17px 18px 21px; max-height:350px; background:transparent; color:inherit; line-height:1.6; overflow:auto; font-size:14px; }
+.docs-sample pre code { color:inherit; background:transparent; padding:0; }
+.docs-code-controls { justify-content:space-between; flex-wrap:wrap; gap:6px; padding:8px 13px; border-bottom:1px solid #355047; }
+.docs-languages { display:flex; flex-wrap:wrap; }
+.docs-language,.docs-copy { color:#cde1d6; border:0; border-radius:5px; padding:6px 9px; background:transparent; font-size:14px; }
+.docs-language[aria-pressed="true"], .docs-language:hover,.docs-copy:hover { color:white; background:#36594b; }
+.docs-detail .table-wrap { margin-top:18px; }
+.docs-fields { width:100%; text-align:left; }
+.docs-fields td { white-space:normal; line-height:1.55; }
+.docs-fields td:first-child { overflow-wrap:anywhere; }
+.docs-facts { display:grid; grid-template-columns:max-content 1fr; gap:8px 18px; margin:14px 0 0; }
+.docs-facts dt { font-weight:600; }
+.docs-facts dd { margin:0; }
+@media(max-width:660px) {
+  .docs-intro { align-items:flex-start; flex-direction:column; }
+  .docs-intro,.docs-notes,.docs-detail,.docs-filters { padding:15px; }
+  .docs-facts { grid-template-columns:1fr; gap:4px; }
+  .docs-facts dd { margin-bottom:7px; }
+  .docs-fields { min-width:350px; }
+}

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>概览 · QuickAPI</title>
+  <link rel="stylesheet" href="/admin/admin.css">
+  <link rel="stylesheet" href="/admin/docs.css">
+  <script defer src="/admin/docs.js"></script>
+  <script defer src="/admin/admin.js"></script>
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 12.4a7.4 7.4 0 0 1-7.4 7.4h-1.7a8 8 0 0 1-3.4-.7l-4.5 1.5 1.4-4.3a7.6 7.6 0 0 1-1.4-4.5 7.5 7.5 0 0 1 7.5-7.5h2a7.5 7.5 0 0 1 7.5 7.5z"/><path d="M8.5 11.5h7"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h5m4 0h7M4 12h10m4 0h2M4 18h3m4 0h9"/><circle cx="11" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.4 8a7.5 7.5 0 0 1 12.8-2L20 9M4 15l1.8 3A7.5 7.5 0 0 0 18.6 16"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="7" rx="2"/><rect x="3.5" y="13.5" width="17" height="7" rx="2"/><path d="M7 7h.1m-.1 10h.1m6-10h4m-4 10h4"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M15.5 8V5.5A1.5 1.5 0 0 0 14 4H5.5A1.5 1.5 0 0 0 4 5.5V14a1.5 1.5 0 0 0 1.5 1.5H8"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m3.5 8 8.5-4.5L20.5 8 12 12.5 3.5 8Zm0 4L12 16.5l8.5-4.5m-17 4 8.5 4.5 8.5-4.5"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M2.5 12h4l3-7 5 14 3-7h4"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="8" r="4.5"/><path d="m11.5 11.5 8 8m-4.5-4.5 2-2m.5 4.5 2-2"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13M10 10.5v6m4-6v6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5.5c3.2-.8 6-.4 9 1.3 3-1.7 5.8-2.1 9-1.3V19c-3.2-.8-6-.4-9 1.3-3-1.7-5.8-2.1-9-1.3zM12 6.8v13"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/></symbol>
+  </svg>
+
+  <aside class="sidebar">
+    <a class="brand" href="#overview" aria-label="QuickAPI 概览"><span class="brand-mark" aria-hidden="true"></span><span>Quick<span class="brand-api">API</span></span></a>
+    <nav aria-label="主导航">
+      <a class="nav-item" data-page="overview" href="#overview" aria-current="page"><svg class="icon"><use href="#i-grid"/></svg>概览</a>
+      <a class="nav-item" data-page="chat" href="#chat"><svg class="icon"><use href="#i-chat"/></svg>聊天测试</a>
+      <a class="nav-item" data-page="usage" href="#usage"><svg class="icon"><use href="#i-activity"/></svg>调用量</a>
+      <a class="nav-item" data-page="models" href="#models"><svg class="icon"><use href="#i-layers"/></svg>模型 ID</a>
+      <a class="nav-item" data-page="keys" href="#keys"><svg class="icon"><use href="#i-key"/></svg>API Key</a>
+      <a class="nav-item" data-page="docs" href="#docs"><svg class="icon"><use href="#i-book"/></svg>API 文档</a>
+      <a class="nav-item" data-page="settings" href="#settings"><svg class="icon"><use href="#i-sliders"/></svg>服务设置</a>
+    </nav>
+    <div class="sidebar-footer"><span class="footer-icon"><svg class="icon"><use href="#i-server"/></svg></span><div><b>QuickAPI</b><span class="mono" id="version">本地服务</span></div></div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <p class="crumb">控制台 <span>/</span> <strong id="crumb">概览</strong></p>
+      <div class="top-actions"><span id="admin-state" class="badge neutral" role="status"><i></i>连接中</span>
+        <button id="refresh" class="button quiet" type="button"><svg class="icon"><use href="#i-refresh"/></svg><span>刷新</span></button></div>
+    </header>
+
+    <div class="content">
+      <div id="global-error" class="notice error" role="alert" hidden></div>
+      <section id="overview" class="page" aria-labelledby="overview-title">
+        <div class="page-title"><h1 id="overview-title">服务概览</h1></div>
+        <div class="hero">
+          <div class="hero-art" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="hero-body"><span class="hero-label"><span id="hero-dot" class="dot neutral"></span>Quick 上游</span>
+            <h2 id="upstream-label">正在连接…</h2><div class="listen"><span>监听地址</span><code id="listen">—</code></div>
+          </div>
+          <a class="button primary hero-chat" href="#chat"><svg class="icon"><use href="#i-chat"/></svg>测试聊天</a>
+        </div>
+        <div class="metrics">
+          <div class="metric"><span class="metric-head"><svg class="icon"><use href="#i-layers"/></svg>账号通道</span><strong id="metric-lanes">—</strong></div>
+          <div class="metric"><span class="metric-head"><svg class="icon"><use href="#i-chat"/></svg>活动会话</span><strong id="metric-sessions">—</strong></div>
+          <div class="metric"><span class="metric-head"><svg class="icon"><use href="#i-activity"/></svg>客户端请求</span><div class="metric-line"><strong id="metric-requests">—</strong><small id="active-requests"></small></div></div>
+          <div class="metric"><span class="metric-head"><svg class="icon"><use href="#i-clock"/></svg>运行时间</span><strong class="duration" id="metric-uptime">—</strong></div>
+        </div>
+        <div class="grid-panels">
+          <section class="panel account-panel">
+            <div class="panel-head"><h2>账号连接</h2><button type="button" class="text-action" id="reconnect" title="从已配置的来源重新获取会话">刷新账号会话</button></div>
+            <div id="lanes" class="list-body"><p class="empty">正在读取账号状态…</p></div>
+          </section>
+          <section class="panel endpoints-panel">
+            <div class="panel-head"><h2>客户端接入</h2><label><span class="sr-only">复制地址类型</span><select id="endpoint-type"><option value="sdk">SDK 基址</option><option value="routes">请求端点</option></select></label></div>
+            <div id="endpoints" class="list-body"></div>
+          </section>
+        </div>
+        <section class="panel activity-panel">
+          <div class="panel-head"><h2>最近请求</h2><span id="recent-count" class="subtle"></span></div>
+          <div class="table-wrap"><table><thead><tr><th>时间</th><th>方法</th><th>请求路径</th><th>状态码</th><th class="right">耗时</th></tr></thead><tbody id="request-rows"></tbody></table></div>
+          <p id="request-empty" class="empty">正在读取请求记录…</p>
+        </section>
+      </section>
+
+      <section id="chat" class="page" aria-labelledby="chat-title" hidden>
+        <div class="page-title"><h1 id="chat-title">聊天测试</h1><code class="route-label">POST /admin/api/chat</code></div>
+        <p id="chat-model-note" class="notice" hidden role="status"></p>
+        <div class="panel chat-panel">
+          <div class="panel-head"><label class="inline-field">模型 <select id="chat-model"></select></label><button id="clear-chat" class="text-action" type="button" disabled>清空对话</button></div>
+          <div id="chat-log" class="chat-log" role="log" aria-live="polite"><div class="chat-empty"><span class="empty-icon"><svg class="icon"><use href="#i-chat"/></svg></span><b>测试模型回复</b><p>发送一条消息，查看实际回复与 token 用量。</p></div></div>
+          <form id="chat-form" class="composer">
+            <label class="sr-only" for="prompt">消息内容</label><textarea id="prompt" rows="3" placeholder="输入测试消息…" required></textarea>
+            <div class="composer-foot"><small>Ctrl / ⌘ + Enter 发送</small><div><button class="button secondary" id="stop-chat" type="button" hidden>停止</button><button class="button primary" id="send" type="submit" disabled>发送消息</button></div></div>
+          </form>
+        </div>
+      </section>
+
+      <section id="usage" class="page" aria-labelledby="usage-title" hidden>
+        <div class="page-title split-title"><h1 id="usage-title">调用量</h1><div class="segment" role="group" aria-label="统计时间范围"><button type="button" data-days="1" aria-pressed="false">今日</button><button type="button" data-days="7" aria-pressed="true">近 7 天</button><button type="button" data-days="30" aria-pressed="false">近 30 天</button></div></div>
+        <div class="usage-filters panel"><label class="field">请求模型 ID<select id="filter-request"><option>全部请求模型</option></select></label>
+          <label class="field">实际响应模型<select id="filter-resolved"><option>全部响应模型</option></select></label>
+          <button type="button" class="text-action" id="clear-filters" disabled>清除筛选</button></div>
+        <p class="notice" id="usage-note" role="status" hidden></p>
+        <div class="metrics usage-metrics">
+          <div class="metric"><span class="metric-head">调用次数</span><strong id="usage-calls">—</strong><p id="usage-outcomes"></p></div>
+          <div class="metric"><span class="metric-head">输入 tokens</span><strong id="usage-in">—</strong></div>
+          <div class="metric"><span class="metric-head">输出 tokens</span><strong id="usage-out">—</strong></div>
+          <div class="metric"><span class="metric-head">平均耗时</span><strong id="usage-ms">—</strong></div>
+        </div>
+        <section class="panel spaced-panel"><div class="panel-head"><h2>按日趋势</h2><label><span class="sr-only">趋势指标</span><select class="compact-select" id="chart-metric"><option value="calls">调用次数</option><option value="input_tokens">输入 tokens</option><option value="output_tokens">输出 tokens</option></select></label></div>
+          <div id="usage-chart" class="usage-chart"><p class="empty">正在读取历史记录…</p></div><div class="chart-meta" id="chart-meta"></div>
+        </section>
+        <section id="usage-models" class="panel spaced-panel" tabindex="-1"><div class="panel-head"><h2>模型用量</h2></div><div class="table-wrap"><table><thead><tr><th>请求模型 ID</th><th>实际响应模型 ID</th><th>调用</th><th>成功</th><th>失败</th><th>输入 tokens</th><th>输出 tokens</th></tr></thead><tbody id="usage-model-rows"></tbody></table></div><p class="empty" id="usage-model-empty">正在读取…</p></section>
+        <section class="panel"><div class="panel-head"><h2>按 API Key 统计</h2></div><div class="table-wrap"><table><thead><tr><th>密钥 ID / 来源</th><th>调用</th><th>输入 tokens</th><th>输出 tokens</th></tr></thead><tbody id="usage-key-rows"></tbody></table></div><p class="empty" id="usage-key-empty">正在读取…</p></section>
+      </section>
+
+      <section id="models" class="page" aria-labelledby="models-title" hidden>
+        <div class="page-title split-title"><h1 id="models-title">模型 ID</h1><a class="button secondary" href="#settings/mappings"><svg class="icon"><use href="#i-sliders"/></svg>管理模型映射</a></div>
+        <section class="panel spaced-panel observed-panel"><div class="panel-head"><h2>实际响应模型</h2>
+          <div class="segment" role="group" aria-label="实际模型统计时间范围"><button type="button" data-observed-days="1" aria-pressed="false">今日</button><button type="button" data-observed-days="7" aria-pressed="false">近 7 天</button><button type="button" data-observed-days="30" aria-pressed="true">近 30 天</button></div></div>
+          <p class="panel-desc">标记为“可精确请求”的公开 ID 可直接填入客户端的 <code>model</code> 字段。上游实际分配其他型号时，服务返回 HTTP 409。</p>
+          <p class="notice" id="observed-note" role="status" hidden></p>
+          <div class="table-wrap"><table class="observed-table"><thead><tr><th>实际响应模型 / 公开 ID</th><th>请求使用的 ID</th><th>调用</th><th>输入 tokens</th><th>输出 tokens</th><th><span class="sr-only">操作</span></th></tr></thead><tbody id="observed-rows"></tbody></table></div>
+          <p class="empty" id="observed-empty">正在读取实际响应模型…</p>
+          <details id="other-models" class="other-models" hidden><summary id="other-models-label">其他可精确请求的型号</summary><div id="other-model-rows"></div></details>
+        </section>
+        <p class="notice" id="models-note" role="status" hidden></p>
+        <section class="panel"><div class="panel-head"><h2>客户端预设与模式映射</h2><code class="route-label">GET /v1/models</code></div>
+          <p class="panel-desc">使用预设 ID 时，上游模式决定如何分配实际型号。</p>
+          <div class="table-wrap"><table><thead><tr><th>客户端模型 ID</th><th>上游模式（agent_mode）</th><th><span class="sr-only">操作</span></th></tr></thead><tbody id="catalog-rows"></tbody></table></div><p class="empty" id="catalog-empty">正在读取模型…</p>
+        </section>
+
+      </section>
+
+      <section id="keys" class="page" aria-labelledby="keys-title" hidden>
+        <div class="page-title"><h1 id="keys-title">API Key</h1></div>
+        <p class="notice" id="keys-note" role="status" hidden></p>
+        <section class="panel spaced-panel"><div class="panel-head"><h2>创建客户端密钥</h2></div><form id="create-key-form" class="key-form"><label class="field">密钥名称<input id="key-name" type="text" maxlength="80" required autocomplete="off" placeholder="例如：开发机"></label><button id="create-key" class="button primary" type="submit">创建 API Key</button></form>
+          <p class="panel-footnote">每个客户端可使用独立密钥，其调用量按密钥 ID 统计。</p>
+        </section>
+        <section class="panel"><div class="panel-head"><h2>客户端密钥</h2><span class="badge neutral" id="named-key-state">正在读取</span></div><p id="named-key-hint" class="panel-desc"></p>
+          <div class="table-wrap"><table><thead><tr><th>名称 / 密钥 ID</th><th>密钥前缀</th><th>创建时间</th><th>状态</th><th><span class="sr-only">操作</span></th></tr></thead><tbody id="keys-rows"></tbody></table></div><p class="empty" id="keys-empty">正在读取…</p>
+        </section><p class="below-link"><a href="#settings">设置管理密钥</a></p>
+      </section>
+
+      <section id="docs" class="page" aria-labelledby="docs-title" hidden><div class="page-title"><h1 id="docs-title">API 文档</h1></div><div id="api-docs"></div></section>
+
+      <section id="settings" class="page" aria-labelledby="settings-title" hidden>
+        <div class="page-title"><h1 id="settings-title">服务设置</h1></div>
+        <form id="settings-form" class="settings-form">
+          <section class="panel settings-panel"><div class="panel-head"><h2>管理密钥</h2><span class="badge neutral" id="key-state">载入中</span></div>
+            <div class="form-content"><label class="check"><input id="edit-key" type="checkbox" disabled>更改管理密钥</label><p class="hint">管理密钥兼容已有 API 客户端，可用于解锁本机管理后台。</p>
+              <div id="key-editor" hidden><label class="field" for="new-key">新密钥</label><input id="new-key" type="password" maxlength="8000" autocomplete="new-password" spellcheck="false" placeholder="输入新密钥"><p class="hint">可使用可见的英文字母、数字和符号，不能包含空格。留空保存将清除管理密钥，命名 API Key 的鉴权设置另行保留。</p></div>
+            </div>
+          </section>
+          <section id="mapping-editor" class="panel settings-panel" tabindex="-1"><div class="panel-head"><h2>模型映射</h2><button class="text-action" type="button" id="add-model" disabled><svg class="icon"><use href="#i-plus"/></svg>添加映射</button></div>
+            <div class="form-content"><div class="mapping-head"><span>客户端模型名</span><span>上游模式</span></div><div id="model-rows"></div><p class="hint">保留默认模型 quick；省略该映射时，服务会恢复为 quick → smart。</p></div>
+          </section>
+          <section class="panel settings-panel"><div class="panel-head"><h2>请求限制</h2></div><div class="form-content limit-fields">
+            <label class="field">最大并发数<input id="max-concurrency" type="number" disabled min="1" step="1" required></label>
+            <label class="field">回合超时（秒）<input id="turn-timeout" type="number" disabled min="1" step="1" required></label>
+          </div></section>
+          <div id="settings-note" class="notice" role="status" hidden></div>
+          <div class="form-actions"><button class="button secondary" type="button" id="reload-settings">重新载入</button><button class="button primary" id="save" type="submit" disabled>保存更改</button></div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="new-secret" aria-labelledby="new-secret-heading">
+    <div class="auth-icon"><svg class="icon"><use href="#i-key"/></svg></div><h2 id="new-secret-heading">保存新密钥</h2><p>完整密钥仅在此处显示一次。请复制并妥善保存。</p>
+    <label class="field">客户端 API Key<textarea id="secret-value" rows="3" readonly spellcheck="false"></textarea></label>
+    <div class="dialog-actions"><button id="secret-copy" type="button" class="button secondary"><svg class="icon"><use href="#i-copy"/></svg>复制密钥</button><button id="secret-close" type="button" class="button primary">我已保存</button></div>
+  </dialog>
+  <dialog id="auth" aria-labelledby="auth-heading">
+    <form id="auth-form" autocomplete="off"><div class="auth-icon"><svg class="icon"><use href="#i-key"/></svg></div>
+      <h2 id="auth-heading">解锁管理控制台</h2><p>请输入本机服务的管理密钥。客户端 API Key 仅用于调用 API。</p>
+      <label class="field">管理密钥<input type="password" id="auth-key" autocomplete="off" required autofocus></label>
+      <p class="auth-error" role="alert" id="auth-error" hidden></p><button class="button primary" id="unlock" type="submit">解锁控制台</button>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

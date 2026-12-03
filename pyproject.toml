@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quickapi"
+version = "0.1.0"
+description = "OpenAI and Anthropic API adapter for Amazon Quick"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = ["aiohttp>=3.12,<4", "PyYAML>=6,<7", "ruamel.yaml>=0.18,<0.20"]
+
+[project.scripts]
+quickapi = "quickapi.cli:main"
+
+[tool.setuptools]
+packages = ["quickapi"]
+
+[tool.setuptools.package-data]
+quickapi = ["static/*.html", "static/*.css", "static/*.js"]
+
+[tool.setuptools.data-files]
+"share/quickapi" = ["config.example.yaml"]
